@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI × 軟裝 兩小時課程簡報</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Barlow+Condensed:wght@600;800&family=LXGW+WenKai+TC&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script><script>window.tailwind&&(tailwind.config={corePlugins:{preflight:false}})</script>
+<style>
+/* VOICE: 講師站在教室前面說話：短句、直接、每頁只做一件事
+   IDEA: 整堂課是一把拉開 120 分鐘的捲尺：六站是刻度，尺頭拉到現在這一站
+   PICTURE: 每頁一個學員能動手的畫面：白鷺鷥站位、前後拉桿、需求卡自動變提示詞、檢查燈
+   COLOUR and TYPE: 苔綠夜色為底，捲尺黃 #f2d14b 為重點，軟裝軸陶土 #e8936a，AI 軸藍染 #86b6ff；Noto Sans TC 900／Barlow Condensed／霞鶩文楷
+   LAYOUT: 上方兩條（捲尺主結構＋子頁），下方一屏一頁；流程在左，點了細節出現在右 */
+:root{color-scheme:dark;--ink:#f0f3ea;--mut:#bcc6b8;--A:#e8936a;--B:#86b6ff;--ac:#f2d14b;--glass:rgba(14,22,17,.66);--line:rgba(240,243,234,.17)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:#141d16;color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:900;line-height:1.12;text-wrap:balance}
+.num{font-family:"Barlow Condensed",sans-serif;font-weight:800}
+.kai{font-family:"LXGW WenKai TC","Noto Sans TC",serif}
+mark{background:rgba(242,209,75,.26);color:var(--ink);padding:0 .2em;border-radius:3px}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-g="1">
+<style>
+body[data-g="1"]{background:radial-gradient(ellipse 55% 65% at 80% 28%,rgba(255,200,120,.2),transparent 60%),repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.022) 46px 48px),#141d16}
+body[data-g="2"]{background:radial-gradient(ellipse at 15% 0%,rgba(134,182,255,.2),transparent 55%),repeating-linear-gradient(0deg,transparent 0 58px,rgba(134,182,255,.09) 58px 60px),repeating-linear-gradient(90deg,transparent 0 58px,rgba(134,182,255,.09) 58px 60px),#111c27}
+body[data-g="3"]{background:repeating-linear-gradient(0deg,transparent 0 92px,rgba(232,147,106,.1) 92px 96px),radial-gradient(ellipse at 85% 10%,rgba(255,200,130,.16),transparent 50%),#1c1512}
+body[data-g="4"]{background:repeating-linear-gradient(45deg,rgba(255,255,255,.028) 0 2px,transparent 2px 10px),repeating-linear-gradient(-45deg,rgba(255,255,255,.028) 0 2px,transparent 2px 10px),#10201f}
+body[data-g="5"]{background:repeating-radial-gradient(circle at 75% 85%,transparent 0 36px,rgba(242,209,75,.05) 36px 38px),#191624}
+body[data-g="6"]{background:linear-gradient(180deg,#171a2a 0%,#24303a 50%,#3d5a4c 100%)}
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+#wipe{position:fixed;inset:0;z-index:30;background:var(--ac);transform:translateX(-101%);pointer-events:none}
+#wipe.go{animation:wp .55s cubic-bezier(.7,0,.3,1)}
+@keyframes wp{0%{transform:translateX(-101%)}45%{transform:translateX(0)}100%{transform:translateX(101%)}}
+.wrap{position:relative;z-index:1;display:flex;flex-direction:column;min-height:100vh}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,rgba(8,12,9,.92),rgba(8,12,9,.74));backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;padding:8px max(3vw,14px) 0;font-size:13px;color:var(--mut)}
+.brand b{color:var(--ink);font-size:15px}.brand .sp{flex:1}
+.tool{border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:999px;padding:4px 12px;min-height:34px;font-size:13px}
+.tool.on{background:var(--ac);color:#15180c;font-weight:700}
+.route{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:20px max(3vw,14px) 4px}
+#tape{position:absolute;left:max(3vw,14px);top:30px;height:14px;border-radius:3px;background:repeating-linear-gradient(90deg,#f2d14b 0 9px,#1a1a10 9px 10px);box-shadow:0 2px 6px rgba(0,0,0,.5);transition:width .7s cubic-bezier(.6,.05,.3,1);pointer-events:none}
+#tape::after{content:"";position:absolute;right:-5px;top:-5px;width:6px;height:24px;border-radius:2px;background:#d9dcd3}
+.route::before{content:"";position:absolute;left:max(3vw,14px);right:max(3vw,14px);top:36px;border-top:2px dashed rgba(240,243,234,.22)}
+.st{position:relative;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:0 2px;min-height:62px}
+.st .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#1c261d;border:2px solid rgba(240,243,234,.4);font-size:18px;transition:.3s;position:relative;z-index:1}
+.st .nm{font-size:14px;font-weight:700;line-height:1.2}
+.st .rm{font-size:12.5px;color:var(--mut)}
+.st.on .dot{background:var(--ink);color:#141d16;border-color:var(--ink);box-shadow:0 0 16px var(--ac)}
+.st.done .dot{border-color:var(--ac)}
+.subs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:4px max(3vw,14px) 10px}
+.subs .lb{font-size:12.5px;color:var(--mut);margin-right:4px}
+.pill{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:6px 14px;font-size:14px;min-height:36px}
+.pill.on{background:var(--ink);color:#141d16;font-weight:700}
+@media(max-width:640px){.st .nm{font-size:12px}.st .rm{font-size:11px}.brand .hide{display:none}}
+main{flex:1;padding:16px max(3vw,14px) 12px;display:flex;flex-direction:column}
+.pg{flex:1;display:flex;flex-direction:column;gap:13px;animation:in .5s ease both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.eb{font-size:13px;color:var(--ac);font-weight:700}
+.pg h1{font-size:clamp(26px,3.5vw,44px)}
+.lead{max-width:60ch;color:var(--mut);margin:4px 0 0}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(8px)}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;flex:1;align-items:start}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+.side{padding:18px 20px}.side h3{font-size:20px;margin-bottom:8px}
+.side .q{font-size:19px;line-height:1.5;margin:6px 0 12px;color:var(--ac)}
+.row{display:grid;grid-template-columns:5em 1fr;gap:6px 10px;font-size:15px;padding:8px 0;border-top:1px solid var(--line)}
+.row span:first-child{color:var(--mut);font-size:13px;padding-top:2px}
+.tagA{color:var(--A)}.tagB{color:var(--B)}
+.note{font-size:13px;color:var(--mut)}
+.foot{display:flex;justify-content:space-between;gap:10px;margin-top:4px}
+.nav{border:1px solid var(--line);background:rgba(255,255,255,.06);border-radius:999px;padding:8px 18px;min-height:44px;font-size:14px}
+.nav:disabled{opacity:.35}
+#tnote{display:none;padding:10px 16px;border-left:4px solid var(--ac);font-size:14.5px}
+body.tn #tnote{display:block}
+/* 流程＋右側 */
+.fl{padding:14px;display:grid;gap:6px}
+.fs{display:grid;grid-template-columns:36px 1fr;gap:2px 10px;align-items:center;text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:14px;padding:10px 14px;min-height:56px;transition:.25s}
+.fs .num{grid-row:span 2;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);font-size:17px}
+.fs small{color:var(--mut);font-size:13px;grid-column:2}
+.fs.on{border-color:var(--ac);background:rgba(242,209,75,.12)}.fs.on .num{background:var(--ac);color:#15180c}
+.fl .ar{text-align:left;padding-left:26px;color:var(--mut);line-height:1}
+pre.out{white-space:pre-wrap;font:14px/1.65 "Noto Sans TC",sans-serif;margin:8px 0 0;padding:12px;border-radius:12px;background:rgba(0,0,0,.35);overflow-wrap:anywhere}
+pre.out span{transition:.3s;border-radius:4px}pre.out span.hl{background:rgba(242,209,75,.28)}
+/* 雙軌 */
+.lanes{display:flex;gap:16px;padding:12px 16px 0;font-size:13px;flex-wrap:wrap}
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:14px}
+.col{display:grid;grid-template-rows:1fr auto 1fr;gap:6px;background:none;border:0;padding:0;text-align:left}
+.col .a,.col .b{border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.45;border:1px solid}
+.col .a{background:rgba(232,147,106,.1);border-color:rgba(232,147,106,.45)}
+.col .b{background:rgba(134,182,255,.1);border-color:rgba(134,182,255,.45)}
+.col .m{display:flex;align-items:center;gap:6px;font-weight:900;font-size:15px;flex-wrap:wrap}
+.col .m .num{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#141d16;font-size:15px;flex:none}
+.col .m em{font-style:normal;font-size:11.5px;background:var(--ac);color:#15180c;border-radius:6px;padding:0 6px;font-weight:700}
+.col.on .a,.col.on .b{box-shadow:0 0 0 2px var(--ink)}
+@media(max-width:900px){.flow{grid-template-columns:1fr 1fr}}
+/* 配色 */
+.pal{display:flex;gap:8px;flex-wrap:wrap}
+.pal button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:6px 14px 6px 6px;min-height:44px;font-size:14px}
+.pal button.on{border-color:var(--ink);background:rgba(255,255,255,.13)}
+.sw{display:flex;border-radius:999px;overflow:hidden;width:42px;height:28px}.sw i{flex:1}
+.ratio{display:flex;height:30px;border-radius:8px;overflow:hidden;font-size:12.5px;font-weight:700}
+.ratio span{display:grid;place-items:center;transition:.4s}
+.sync{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px}
+.sync figure{margin:0}.sync figcaption{font-size:13px;color:var(--mut);margin-top:4px}
+.sync svg,.one svg{width:100%;height:auto;display:block;border-radius:12px;max-height:40vh}
+.sync svg *,.one svg *{transition:fill .5s}
+@media(max-width:560px){.sync{grid-template-columns:1fr}}
+/* 對照 */
+.cmp{position:relative;aspect-ratio:16/8.4;max-height:50vh;border-radius:16px;overflow:hidden;user-select:none;touch-action:pan-y}
+.cmp .lay{position:absolute;inset:0}.cmp .lay svg{width:100%;height:100%;display:block}
+.cmp .top{clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .hd{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;background:var(--ac);transform:translateX(-1.5px);pointer-events:none}
+.cmp .hd::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:var(--ac);color:#15180c;display:grid;place-items:center;font-weight:900}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp .lt,.cmp .rt{position:absolute;top:10px;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700;background:rgba(0,0,0,.6)}
+.cmp .lt{left:10px}.cmp .rt{right:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips span{border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
+/* 白鷺鷥 */
+.hot{cursor:pointer}.hot circle.r{fill:rgba(242,209,75,.3);stroke:#b8960f;stroke-width:2;animation:pul 1.6s ease-in-out infinite}
+@keyframes pul{50%{r:17}}
+/* 需求卡 */
+.form{padding:16px;display:grid;gap:12px}
+.form label{font-size:13px;color:var(--mut);display:block;margin-bottom:4px}
+.form input{width:100%;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;min-height:44px}
+.opt{display:flex;gap:8px;flex-wrap:wrap}
+.opt button{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:12px;padding:8px 14px;min-height:44px;font-size:14px}
+.opt button.on{background:var(--ac);color:#15180c;font-weight:700;border-color:var(--ac)}
+/* 檢查 */
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.chk{grid-template-columns:1fr}}
+.chk button{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:14px;padding:12px 14px;min-height:56px}
+.chk button i{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--mut);display:grid;place-items:center;font-style:normal;font-weight:900;color:transparent}
+.chk button.on{border-color:#6fdc9a;background:rgba(111,220,154,.12)}.chk button.on i{background:#6fdc9a;border-color:#6fdc9a;color:#0d1a12}
+.lamp{display:flex;align-items:center;gap:14px;padding:14px 18px}
+.lamp .bulb{width:46px;height:46px;border-radius:50%;background:#3a3f38;transition:.4s;flex:none}
+.lamp .bulb.ok{background:#6fdc9a;box-shadow:0 0 26px #6fdc9a}
+.bar{flex:1;height:12px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden}.bar i{display:block;height:100%;background:var(--ac);transition:width .4s}
+/* 評分 */
+.sc{display:grid;gap:10px}.sc .q3{padding:12px 16px}.sc p{margin:0 0 8px;font-weight:700}
+.sc .opt button{min-width:44px;justify-content:center}
+.big{font-size:clamp(48px,7vw,84px);line-height:1;color:var(--ac)}
+/* 翻卡 */
+.flips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;flex:1}
+@media(max-width:820px){.flips{grid-template-columns:1fr}}
+.flip{perspective:1000px;background:none;border:0;padding:0;min-height:230px;text-align:left}
+.flip .in{position:relative;width:100%;height:100%;min-height:230px;transition:transform .7s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .k{position:absolute;inset:0;border-radius:18px;padding:18px;backface-visibility:hidden;border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.flip .f{background:linear-gradient(160deg,rgba(242,209,75,.16),rgba(255,255,255,.03))}
+.flip .k{background:#16211a;transform:rotateY(180deg);font-size:15px}
+.flip .bg{font-size:24px;font-weight:900;line-height:1.25}
+.st.axA .dot{border-color:var(--A)}.st.axB .dot{border-color:var(--B)}
+.st.on .dot{border-color:var(--ink)}
+#flipRoom{transition:transform .9s}#flipRoom .soft{transition:transform 1s .7s ease-in}
+#flipRoom.fl2{transform:rotate(180deg)}#flipRoom.fl2 .soft{transform:translateY(-250px)}
+#lightRoom *{transition:opacity .5s}
+</style>
+<canvas id="fx"></canvas>
+<div class="wrap">
+<header>
+  <div class="brand"><b>AI × 軟裝空間設計</b><span class="hide">一堂課學兩樣：軟裝 1 小時＋AI 取代 PPT（HTML、Tailwind CSS）1 小時</span><span class="sp"></span>
+    <button class="tool" id="tm" title="本站倒數計時">計時 10:00</button><button class="tool" id="tnBtn">講師備註</button></div>
+  <nav class="route" id="route" aria-label="主結構"></nav>
+  <div id="subs" style="display:flex;gap:8px;overflow-x:auto;padding:10px max(3vw,14px)"></div>
+</header>
+<main><div id="stage" style="flex:1;display:flex;flex-direction:column"></div><div class="glass" id="tnote"></div></main>
+</div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem('sd2h_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('sd2h_'+k,JSON.stringify(v))}catch(e){}}};
+const $=id=>document.getElementById(id);
+
+const G=[
+ {n:'觀念',ax:'A',t:[0,18],subs:['白鷺鷥走進來','把房子倒過來','六步驟']},
+ {n:'軟裝四件事',ax:'A',t:[18,42],subs:['色彩','燈光','尺度與動線','材質與風格']},
+ {n:'軟裝實作',ax:'A',t:[42,58],subs:['需求卡','我的軟裝方案']},
+ {n:'換掉 PPT',ax:'B',t:[62,76],subs:['附件變連結','HTML 是什麼','Tailwind CSS 是什麼']},
+ {n:'網頁簡報規則',ax:'B',t:[76,92],subs:['兩條結構列','少捲動','視覺','記憶三條件']},
+ {n:'AI 實作',ax:'B',t:[92,120],subs:['提示詞公式','追加三句話','上線前檢查','發布成網址','記住三件事','下一步']}];
+
+const NOTES={
+ '1-1':'0–6 分。不自我介紹，先丟問題。請三位學員說牠會站哪，再點給大家看。',
+ '1-2':'6–11 分。先讓學員猜哪些會掉，再按按鈕。帶出：這堂課不動牆、不動地板。',
+ '1-3':'11–18 分。六步驟走一遍。第一小時做需求、風格、配置的判斷，第二小時做提案。',
+ '2-1':'18–24 分。換兩次配色。請學員說出自己家的 60 是什麼顏色。',
+ '2-2':'24–30 分。一盞一盞開。問：只開基礎光的房間像哪裡？（辦公室）',
+ '2-3':'30–36 分。請學員用手臂比出 90 公分和 45 公分。數字是常用參考值，可換成講師自己的。',
+ '2-4':'36–42 分。三條路都講完，強調對業主也是三條一起給。',
+ '3-1':'42–50 分。兩人一組互相訪談 3 分鐘再填。提醒：寫人，不要寫家具。',
+ '3-2':'50–58 分。選定方向後請舉手說一句理由。58–62 休息。',
+ '4-1':'62–66 分。第二條主軸開始，跟軟裝無關，任何行業都用得到。請一位學員上來拉這條線。',
+ '4-2':'66–71 分。強調學員不用背語法，只要知道三層各管什麼。',
+ '4-3':'71–76 分。讓學員喊單字，講師按。全部按完再全部關掉。',
+ '5-1':'76–81 分。直接用這份簡報當例子，請學員指出現在在第幾站第幾頁。',
+ '5-2':'81–85 分。問：你上次往下捲了幾次才找到要的東西？',
+ '5-3':'85–89 分。四句話請學員先存到手機備忘錄。',
+ '5-4':'89–92 分。翻卡前先讓學員猜這份簡報用了哪些。',
+ '6-1':'92–102 分。大家一起複製、貼給 AI，等第一版出來。巡場看誰卡住。',
+ '6-2':'102–108 分。一次只追加一句。',
+ '6-3':'108–112 分。六盞都亮才發布。',
+ '6-4':'112–116 分。課堂使用的 AI 工具發布方式先示範一次。',
+ '6-5':'116–118 分。',
+ '6-6':'118–120 分。說明進階班與提問管道，結束。'};
+
+const EG='<g stroke="#cfd6d0" stroke-width="1.6" stroke-linecap="round"><path d="M17 28 L15 39"/><path d="M21 28 L23 39"/></g><ellipse cx="18" cy="24" rx="10" ry="5.6" fill="#fff" transform="rotate(-14 18 24)"/><path d="M8 27 L3 30 L9 25z" fill="#e9eee9"/><path d="M25 21 Q30 14 26.5 9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><circle cx="27.5" cy="8" r="2.8" fill="#fff"/><path d="M29.8 7.4 L37.5 8.6 L29.8 9.4z" fill="#f2c94c"/><circle cx="28.2" cy="7.4" r=".6" fill="#111"/>';
+
+const head=(eb,h,lead)=>`<div><div class="eb">${eb}</div><h1>${h}</h1><p class="lead">${lead}</p></div>`;
+const FL={};
+const flowSide=(key,items)=>{FL[key]=items;return `<div class="two"><div class="glass fl" data-fl="${key}">${items.map((x,i)=>`${i?'<div class="ar">↓</div>':''}<button class="fs" data-i="${i}"><span class="num">${i+1}</span><b>${x.t}</b><small>${x.s}</small></button>`).join('')}</div><aside class="glass side" id="flSide"></aside></div>`};
+
+/* ---- 資料 ---- */
+const SPOTS=[
+ {x:130,y:110,t:'焦點牆前',sp:'視線第一個落點。空間要有一面焦點牆，其他地方讓位。',sl:'一頁一個主畫面，大標和主圖就是焦點牆。'},
+ {x:360,y:150,t:'窗邊光源',sp:'光決定氣氛。先決定光從哪來，再擺家具。',sl:'重點句加螢光底，就是提案裡的光。'},
+ {x:240,y:235,t:'動線正中間',sp:'站這裡會被踢到。動線至少留 90 公分。',sl:'閱讀順序就是動線，不要讓業主捲來捲去找下一步。'},
+ {x:420,y:240,t:'角落植栽旁',sp:'留白與呼吸。角落一盆植物，空間就鬆了。',sl:'細節收進點開的面板，畫面才有呼吸。'}];
+const STEPS=[
+ {t:'需求洞察',y:'第一小時',q:'「先別選沙發，先選人。」',a:'誰住、一天怎麼過、哪裡最卡',b:'訪談筆記交給 AI，整理成業主畫像',o:'需求卡'},
+ {t:'空間理解',y:'',q:'「量尺寸之前，先畫出人怎麼走。」',a:'動線、機能、尺度',b:'照片或手繪 → 可點選的平面圖',o:'一張能點的平面圖（進階班）'},
+ {t:'風格定位',y:'第一小時',q:'「給業主三條路，不要只給一條。」',a:'概念、情緒、主題',b:'三個風格方向，一鍵切換比較',o:'選定的風格方向'},
+ {t:'軟裝配置',y:'第一小時',q:'「家具是句子，配色是語氣。」',a:'色彩、燈光、尺度、材質',b:'配色模擬、家具拖拉試擺',o:'軟裝方案卡'},
+ {t:'提案呈現',y:'',q:'「讓業主看到改造前和改造後。」',a:'視覺化、故事線、前後對照',b:'',o:'給業主的提案（進階班）'},
+ {t:'商業落地',y:'',q:'「提案的最後一頁，是業主按下詢問。」',a:'預算、選品、成本、合作',b:'報價表與詢問表單接上網頁',o:'可成交的提案（進階班）'}];
+const PALS=[
+ {n:'青瓷木質',kw:'安靜、自然光',m:['淺色原木','亞麻、棉布','陶器、乾燥花'],d:'#dfe8e1',s:'#5f8f7e',a:'#c8743f',f:'#8a5f3d',k:'#1b2a24'},
+ {n:'藍染白牆',kw:'清爽、手作感',m:['舊木、藤編','藍染棉布','黃銅小件、玻璃'],d:'#eef0f2',s:'#2f4f8f',a:'#d9a441',f:'#6b5a4a',k:'#16213a'},
+ {n:'墨綠黃銅',kw:'沉穩、適合夜晚',m:['深色胡桃木','絨布、皮革','黃銅燈具、石材'],d:'#2c3b33',s:'#7d8f6a',a:'#d4a24c',f:'#3b2a20',k:'#eef0e6'}];
+const roomSvg=p=>`<rect width="320" height="150" fill="${p.d}"/><polygon points="0,150 320,150 320,210 0,210" fill="${p.f}"/><rect x="26" y="34" width="64" height="74" fill="#cfe3ea" stroke="${p.k}" stroke-width="3" opacity=".9"/><line x1="58" y1="34" x2="58" y2="108" stroke="${p.k}" stroke-width="2"/><g class="soft"><rect x="150" y="38" width="56" height="40" fill="${p.a}" stroke="${p.k}" stroke-width="2"/><ellipse cx="190" cy="186" rx="120" ry="14" fill="${p.s}" opacity=".35"/><rect x="118" y="120" width="128" height="44" rx="10" fill="${p.s}"/><rect x="110" y="110" width="20" height="56" rx="8" fill="${p.s}"/><rect x="234" y="110" width="20" height="56" rx="8" fill="${p.s}"/><rect x="140" y="112" width="34" height="22" rx="6" fill="${p.a}"/><line x1="284" y1="50" x2="284" y2="170" stroke="${p.k}" stroke-width="2"/><path d="M270 40 L298 40 L304 60 L264 60z" fill="${p.a}"/><g fill="#4f7a4a"><ellipse cx="34" cy="150" rx="8" ry="20"/><ellipse cx="46" cy="146" rx="7" ry="22" transform="rotate(20 46 146)"/></g><rect x="28" y="160" width="22" height="20" fill="${p.k}" opacity=".7"/></g>`;
+const slideSvg=p=>`<rect width="320" height="180" fill="${p.d}"/><rect x="18" y="18" width="150" height="14" rx="3" fill="${p.k}"/><rect x="18" y="40" width="110" height="7" rx="3" fill="${p.k}" opacity=".5"/><rect x="18" y="64" width="170" height="96" rx="10" fill="${p.s}"/><rect x="32" y="120" width="16" height="28" fill="${p.d}"/><rect x="56" y="104" width="16" height="44" fill="${p.d}"/><rect x="80" y="90" width="16" height="58" fill="${p.a}"/><rect x="104" y="112" width="16" height="36" fill="${p.d}"/><rect x="204" y="64" width="98" height="40" rx="8" fill="${p.s}" opacity=".5"/><rect x="204" y="112" width="98" height="48" rx="8" fill="${p.s}" opacity=".5"/><rect x="214" y="134" width="70" height="16" rx="8" fill="${p.a}"/>`;
+const ratioHtml=p=>`<span style="width:60%;background:${p.d};color:${p.k}">60 主色</span><span style="width:30%;background:${p.s};color:#fff">30 輔色</span><span style="width:10%;background:${p.a};color:#fff">10</span>`;
+const palBtns=()=>PALS.map((x,i)=>`<button data-pl="${i}"><span class="sw"><i style="background:${x.d}"></i><i style="background:${x.s}"></i><i style="background:${x.a}"></i></span>${x.n}</button>`).join('');
+
+const need=()=>LS.get('need',{sp:'客廳',who:'',pain:'',feel:'溫暖'});
+const promptParts=()=>{const own=LS.get('topic','card')=='own';return [
+ ['角色','請幫我把下面的內容做成一份互動網頁簡報：單一 HTML 檔，外觀用 Tailwind CSS，不是 PPT。'],
+ ['內容',own?'內容：（在這裡貼上你的 PPT 大綱或文字）':'內容：\n'+cardTxt(LS.get('sty',0))],
+ ['結構','上方兩條結構列：主結構是大項，子結構是編號子頁。點了在原地換頁，不往下捲；每頁有自己的網址；鍵盤左右鍵可以換頁。'],
+ ['視覺','每頁一個螢幕放得下。配色和字體從主題本身取，每個大項換一個背景。不要米白底、襯線大標、橘色卡片、紫色漸層。'],
+ ['互動','內容盡量畫成流程圖，點到哪一步，右邊才出現細節。手機也要好讀。']]};
+
+/* ---- 頁面 ---- */
+const P={};
+const AX='軟裝主軸・',BX='AI 取代 PPT 主軸・';
+const big=(n,u)=>`<div style="margin:6px 0 10px"><span class="num big">${n}</span> ${u}</div>`;
+
+P['1-1']=()=>`${head(AX+'0′','如果一隻白鷺鷥走進你的客廳，牠會站在哪？','先不講理論。<mark>點房間裡的四個圈</mark>，每個位置背後都有一條軟裝規則。')}
+<div class="two"><div class="glass one" style="padding:12px"><svg viewBox="0 0 480 300" id="eRoom"></svg></div><aside class="glass side" id="eSide"><h3>選一個位置</h3><p class="note">沒有標準答案。</p></aside></div>`;
+const drawE=sel=>{const s=sel!=null?SPOTS[sel]:{x:40,y:236};$('eRoom').innerHTML=`<rect width="480" height="200" fill="#dfe8e1"/><polygon points="0,200 480,200 480,300 0,300" fill="#8a5f3d"/><rect x="80" y="40" width="100" height="70" fill="#c8743f" stroke="#2f3a35" stroke-width="3"/><rect x="330" y="30" width="90" height="110" fill="#cfe3ea" stroke="#2f3a35" stroke-width="4"/><rect x="160" y="170" width="170" height="50" rx="12" fill="#5f8f7e"/><g fill="#4f7a4a"><ellipse cx="440" cy="220" rx="12" ry="30"/><ellipse cx="456" cy="214" rx="10" ry="30" transform="rotate(20 456 214)"/></g><rect x="428" y="240" width="32" height="34" fill="#2f3a35"/>${SPOTS.map((p,i)=>`<g class="hot" data-e="${i}" tabindex="0" role="button" aria-label="${p.t}"><circle class="r" cx="${p.x}" cy="${p.y}" r="13"/><text x="${p.x}" y="${p.y-20}" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2a24">${p.t}</text></g>`).join('')}<g transform="translate(${s.x-30} ${s.y-58}) scale(1.5)">${EG}</g>`;
+ if(sel!=null)$('eSide').innerHTML=`<div class="eb">白鷺鷥站在：${s.t}</div><p style="font-size:18px">${s.sp}</p><p class="note">再點別的位置，牠會走過去。</p>`};
+
+P['1-2']=()=>`${head(AX+'6′','把房子倒過來搖一搖，掉下來的都是軟裝','留在原位的是硬裝。先猜哪些會掉，<mark>再按按鈕</mark>。掉下來的就是這一小時要談的。')}
+<div class="two"><div class="glass one" style="padding:12px;overflow:hidden"><svg id="flipRoom" viewBox="0 0 320 210">${roomSvg(PALS[0])}</svg></div>
+<aside class="glass side"><button class="nav" id="flipBtn">把房子倒過來</button><div id="flipTxt" style="margin-top:12px"><p class="note">猜猜看：沙發？窗戶？掛畫？地板？</p></div></aside></div>`;
+
+P['1-3']=()=>`${head(AX+'11′','軟裝有六個步驟，這一小時走其中三步','標「今天」的是這一小時會做的。<mark>點任何一步</mark>看細節。')}
+<div class="two"><div class="glass"><div class="flow" style="grid-template-columns:repeat(3,minmax(0,1fr))">${STEPS.map((s,i)=>`<button class="col" data-step="${i}" style="grid-template-rows:auto 1fr"><div class="m"><span class="num">${i+1}</span>${s.t}${s.y?`<em>今天</em>`:''}</div><div class="a">${s.a}</div></button>`).join('')}</div></div><aside class="glass side" id="stepSide"></aside></div>`;
+const stepSide=i=>{const s=STEPS[i];return `<div class="eb">第 ${i+1} 步・${s.t}</div><p class="q kai">${s.q}</p><div class="row"><span>要想的事</span><span>${s.a}</span></div><div class="row"><span>產出</span><span><b>${s.o}</b></span></div>`};
+
+P['2-1']=()=>`${head(AX+'18′｜四件事之一','色彩：60–30–10','一個空間只要三種顏色，比例是六、三、一。<mark>換一組配色</mark>看房間怎麼變。')}
+<div class="two"><div class="glass one" style="padding:12px"><svg id="room" viewBox="0 0 320 210"></svg><div class="ratio" id="ratio" style="margin-top:10px"></div></div>
+<aside class="glass side"><div class="pal" id="pal">${palBtns()}</div><div style="margin-top:10px"><div class="row"><span class="num" style="font-size:22px;color:var(--ink)">60</span><span><b>主色</b>：牆面、天花、大面積地板</span></div><div class="row"><span class="num" style="font-size:22px;color:var(--ink)">30</span><span><b>輔色</b>：沙發、窗簾、地毯、大型家具</span></div><div class="row"><span class="num" style="font-size:22px;color:var(--ink)">10</span><span><b>點綴</b>：抱枕、掛畫、花器、燈罩</span></div></div><p class="note">最便宜的改造是換那 10％。</p></aside></div>`;
+
+P['2-2']=()=>`${head(AX+'24′｜四件事之二','燈光：一個房間要有三層光','只有天花板一盞燈的房間，像辦公室。<mark>一盞一盞打開</mark>。')}
+<div class="two"><div class="glass one" style="padding:12px"><svg id="lightRoom" viewBox="0 0 320 210"><defs><radialGradient id="lg"><stop offset="0" stop-color="#ffd58a" stop-opacity=".95"/><stop offset="1" stop-color="#ffd58a" stop-opacity="0"/></radialGradient></defs>${roomSvg(PALS[0])}<rect id="dk" width="320" height="210" fill="#05070a" opacity=".78"/><polygon id="lA" points="178,0 138,86 218,86" fill="#fff3c4" opacity="0"/><circle id="lM" cx="284" cy="70" r="80" fill="url(#lg)" opacity="0"/></svg></div>
+<aside class="glass side"><div class="opt" id="lights" style="flex-direction:column;align-items:stretch">${[['基礎光','讓人看得到路：吸頂燈、嵌燈'],['重點光','告訴人看哪裡：投射燈打在掛畫、餐桌吊燈'],['氛圍光','讓人想留下來：立燈、桌燈、燭光']].map((x,i)=>`<button data-l="${i}" style="text-align:left"><b>${x[0]}</b>　<span style="font-size:13px">${x[1]}</span></button>`).join('')}</div><p class="q kai" id="lightMsg" style="margin-top:12px"></p></aside></div>`;
+const LMSG=['全暗。先開一盞試試。','看得到了，但還沒有氣氛。','有層次了，再開最後一盞。','三層都有了：看得到、知道看哪、想留下來。'];
+const drawLight=()=>{const l=LS.get('lt',[0,0,0]);document.querySelectorAll('#lights button').forEach((b,i)=>b.classList.toggle('on',!!l[i]));$('dk').setAttribute('opacity',.78-l[0]*.46-l[1]*.1-l[2]*.12);$('lA').setAttribute('opacity',l[1]?.42:0);$('lM').setAttribute('opacity',l[2]?1:0);$('lightMsg').textContent=LMSG[l[0]+l[1]+l[2]]};
+
+P['2-3']=()=>`${head(AX+'30′｜四件事之三','尺度與動線：四個數字先記起來','東西再美，走不過去就是錯的。<mark>點每一項</mark>看數字。')}
+${flowSide('dim',[
+ {t:'主動線',s:'走路不用側身',h:big('90','公分以上')+'<p>門口到沙發、沙發到陽台的主要路線。白鷺鷥站在這裡會被踢到。</p>'},
+ {t:'沙發到茶几',s:'坐著伸手拿得到杯子',h:big('40–45','公分')+'<p>太近腳伸不直，太遠拿不到東西。</p>'},
+ {t:'掛畫中心高度',s:'站著平視的位置',h:big('145–150','公分')+'<p>一般人最常犯的錯是掛太高。畫的中心對眼睛，不是畫的上緣對眼睛。</p>'},
+ {t:'地毯',s:'把家具圈成一組',h:'<p class="q kai">沙發前腳要壓在地毯上。</p><p>地毯太小，家具就散成一件一件。</p>'}])}
+<p class="note">以上為常用參考值，依現場條件與講師做法調整。</p>`;
+
+P['2-4']=()=>`${head(AX+'36′｜四件事之四','材質與風格：給業主三條路，不要只給一條','風格不是名詞，是一組材質加一組顏色。<mark>點三個方向</mark>比較。')}
+<div class="two"><div class="glass one" style="padding:12px"><svg id="room" viewBox="0 0 320 210"></svg><div class="ratio" id="ratio" style="margin-top:10px"></div></div>
+<aside class="glass side"><div class="pal" id="pal">${palBtns()}</div><div id="matBox" style="margin-top:10px"></div></aside></div>`;
+const matHtml=i=>{const p=PALS[i];return `<p class="q kai">${p.n}：${p.kw}</p><div class="row"><span>木與家具</span><span>${p.m[0]}</span></div><div class="row"><span>布品</span><span>${p.m[1]}</span></div><div class="row"><span>點綴</span><span>${p.m[2]}</span></div>`};
+
+P['3-1']=()=>`${head(AX+'42′｜實作','填一張需求卡：寫人，不要寫家具','兩人一組互相訪談 3 分鐘。<mark>填完右邊就是業主畫像</mark>。')}
+<div class="two"><div class="glass form" id="needForm">
+ <div><label>哪個空間</label><div class="opt" data-k="sp">${['客廳','臥室','店面','工作室'].map(x=>`<button data-v="${x}">${x}</button>`).join('')}</div></div>
+ <div><label for="fWho">誰在用（例：一家三口，小孩五歲）</label><input id="fWho" data-k="who" maxlength="40"></div>
+ <div><label for="fPain">現在最卡的一件事（例：玩具堆滿沙發）</label><input id="fPain" data-k="pain" maxlength="40"></div>
+ <div><label>想要的感覺</label><div class="opt" data-k="feel">${['安靜','溫暖','俐落','有個性'].map(x=>`<button data-v="${x}">${x}</button>`).join('')}</div></div>
+</div><aside class="glass side"><h3>業主畫像</h3><p class="kai" id="persona" style="font-size:19px;line-height:1.7"></p></aside></div>`;
+const persona=()=>{const n=need();return `這是${n.who||'＿＿＿'}的${n.sp}。現在最卡的是：${n.pain||'＿＿＿'}。他們想要一個${n.feel}的空間。`};
+const drawNeed=()=>{const n=need();document.querySelectorAll('#needForm .opt').forEach(o=>o.querySelectorAll('button').forEach(b=>b.classList.toggle('on',n[o.dataset.k]==b.dataset.v)));$('persona').textContent=persona()};
+
+P['3-2']=()=>`${head(AX+'50′｜實作','第一小時的成果：一張軟裝方案卡','<mark>選定一個風格方向</mark>，右邊就是你的方案卡。休息後換第二條主軸，這張卡可以當你的練習題材。')}
+<div class="two"><div class="glass one" style="padding:12px"><div class="pal" id="pal" style="margin-bottom:10px">${palBtns()}</div><svg id="room" viewBox="0 0 320 210"></svg><div class="ratio" id="ratio" style="margin-top:10px"></div></div>
+<aside class="glass side"><h3>我的軟裝方案卡</h3><pre class="out" id="card"></pre><div style="margin-top:10px"><button class="nav" data-copy="card">複製方案卡</button> <span class="note" id="cpMsg"></span></div></aside></div>`;
+const cardTxt=i=>{const p=PALS[i];return `業主：${persona()}\n風格：${p.n}（${p.kw}）\n配色 60–30–10：主色牆面／輔色家具／點綴小物\n材質：${p.m.join('、')}\n燈光：基礎光＋重點光打焦點牆＋氛圍光用立燈\n尺度：主動線 90 公分以上，沙發到茶几 40–45 公分`};
+
+const CMP=[`<svg viewBox="0 0 640 336" preserveAspectRatio="xMidYMid slice"><rect width="640" height="336" fill="#e9e9e9"/><rect x="40" y="28" width="560" height="280" fill="#fff" stroke="#bbb"/><text x="70" y="78" font-size="26" font-weight="700" fill="#333">林宅軟裝提案</text>${['• 業主需求：三口之家','• 風格：北歐風','• 預算：另附 Excel','• 家具清單：見附件','• 如有問題請來電'].map((t,i)=>`<text x="70" y="${122+i*32}" font-size="17" fill="#555">${t}</text>`).join('')}<text x="590" y="294" font-size="12" fill="#888" text-anchor="end">提案_v3_最終版_真的最終.pptx</text></svg>`,
+ `<svg viewBox="0 0 640 336" preserveAspectRatio="xMidYMid slice"><rect width="640" height="336" fill="#12201c"/><rect width="640" height="34" fill="#1b2a25"/><text x="20" y="22" font-size="13" fill="#9fdcc3">lin-home-proposal（網址）</text>${['需求','風格','配置','前後','詢問'].map((x,i)=>`<rect x="${350+i*56}" y="9" width="50" height="17" rx="8" fill="${i==1?'#f2d14b':'rgba(255,255,255,.1)'}"/><text x="${375+i*56}" y="21" font-size="11" text-anchor="middle" fill="${i==1?'#15180c':'#ddd'}">${x}</text>`).join('')}<text x="34" y="78" font-size="27" font-weight="900" fill="#f0f3ea">一家三口的早晨，從窗邊開始</text><rect x="34" y="100" width="280" height="200" rx="12" fill="#dfe8e1"/><rect x="60" y="226" width="160" height="44" rx="10" fill="#5f8f7e"/><path d="M250 116 L280 116 L288 142 L242 142z" fill="#c8743f"/>${PALS.map((x,i)=>`<rect x="340" y="${106+i*56}" width="260" height="44" rx="10" fill="${i==0?'rgba(242,209,75,.2)':'rgba(255,255,255,.06)'}" stroke="${i==0?'#f2d14b':'none'}"/><text x="360" y="${134+i*56}" font-size="16" fill="#f0f3ea">${x.n}</text>`).join('')}<rect x="440" y="284" width="160" height="34" rx="17" fill="#e8936a"/><text x="520" y="306" font-size="14" text-anchor="middle" fill="#1a0f0a" font-weight="700">我要詢問</text></svg>`];
+P['4-1']=()=>`${head(BX+'62′','同一份內容，對方會點開哪一個？','第二條主軸跟軟裝無關，任何行業都用得到。<mark>左右拖動中間那條線</mark>：左邊是 PPT 附件，右邊是網址。')}
+<div class="cmp glass" id="cmp"><div class="lay">${CMP[0]}</div><div class="lay top">${CMP[1]}</div><span class="lt">PPT 附件</span><span class="rt">網頁提案</span><div class="hd"></div><input type="range" min="0" max="100" value="50" aria-label="PPT 與網頁對照"></div>
+<div class="chips"><span>手機直接開，不用裝軟體</span><span>對方自己點、自己轉傳</span><span>改一次，網址不變</span><span>最後一頁就能詢問</span></div>`;
+
+P['4-2']=()=>`${head(BX+'66′','HTML 是什麼？你不用會寫，要會說','網頁由三層組成，AI 三層都會寫。<mark>點每一層</mark>看它管什麼。')}
+${flowSide('html',[
+ {t:'HTML',s:'骨架：有哪些東西',h:'<p>標題、段落、按鈕、圖片，都是 HTML。像房子的格局。</p><pre class="out">'+esc('<h1>第三季提案</h1>\n<button>下一頁</button>')+'</pre>'},
+ {t:'CSS',s:'外觀：長什麼樣子',h:'<p>顏色、大小、位置、圓角、陰影。下一頁的 Tailwind CSS 就是寫 CSS 的快速方法。</p>'},
+ {t:'JavaScript',s:'互動：點了會怎樣',h:'<p>換頁、翻卡、拖拉、計算。PPT 做不到的事，大多在這一層。</p>'},
+ {t:'你的工作',s:'說清楚要什麼',h:'<p class="q kai">AI 負責寫，你負責說。</p><p>說得出「上面要一條結構列、點了原地換頁、每頁一個畫面」，AI 就做得出來。這一小時教的就是這些說法。</p>'}])}`;
+
+const TW=[['圓角','rounded-3xl'],['陰影','shadow-2xl shadow-black/60'],['漸層底色','bg-gradient-to-br from-sky-400 to-indigo-600'],['大字','text-4xl font-black'],['歪一點','-rotate-2'],['滑過放大','hover:scale-110']];
+const TWBASE='p-6 bg-white/10 text-white border border-solid border-white/30 transition-all duration-500';
+P['4-3']=()=>`${head(BX+'71′','Tailwind CSS：外觀用「單字」拼出來','每個單字管一件事。<mark>按右邊的單字</mark>，左邊的卡片馬上變。之後你對 AI 說「用 Tailwind CSS」，它就用這種方式寫。')}
+<div class="two"><div class="glass" style="padding:28px;display:grid;place-items:center;min-height:240px"><div id="twCard"><div>我的第一張卡片</div><small style="opacity:.8">滑鼠移上來看看</small></div></div>
+<aside class="glass side"><div class="opt" id="twOpt">${TW.map((x,i)=>`<button data-t="${i}">${x[0]}</button>`).join('')}</div><pre class="out" id="twCls"></pre><p class="note">這頁上方的子結構列也是用 Tailwind 做的。</p></aside></div>`;
+const drawTw=()=>{const t=LS.get('tw',[]);const cls=TW.filter((x,i)=>t[i]).map(x=>x[1]).join(' ');$('twCard').className=TWBASE+' '+cls;$('twCls').textContent='class="p-6 '+cls+'"';document.querySelectorAll('#twOpt button').forEach((b,i)=>b.classList.toggle('on',!!t[i]))};
+
+P['5-1']=()=>`${head(BX+'76′｜規則之一','上方兩條結構列，點了原地換','讀者永遠知道自己在哪。這份簡報本身就是這樣做的。<mark>點每一條</mark>。')}
+${flowSide('str',[
+ {t:'主結構列',s:'最上面一條：大項',h:'<p>每個大項是一站。看上面那把捲尺：六站，現在在第五站。</p>'},
+ {t:'子結構列',s:'第二條：編號子頁',h:'<p>這個大項底下有幾頁，編號 1、2、3，點了直接到。</p>'},
+ {t:'原地換內容',s:'像翻投影片，不往下捲',h:'<p>點結構列或按鍵盤左右鍵，畫面在同一個位置換掉。標題永遠在同一個地方。</p>'},
+ {t:'每頁有自己的網址',s:'PPT 做不到',h:'<p>網址後面是 #p5-1，就直接到第五站第一頁。可以收藏、可以只傳某一頁給同事。</p>'},
+ {t:'流程在左，細節在右',s:'點到哪一步才展開',h:'<p>內容盡量畫成流程圖。細節不一開始全擺出來，你現在看的這個面板就是這條規則。</p>'}])}`;
+
+P['5-2']=()=>`${head(BX+'81′｜規則之二','少捲動：每個畫面，一個螢幕放得下','放不下就拆成子頁。<mark>四個取代長頁面的做法</mark>。')}
+${flowSide('scr',[
+ {t:'原地分頁',s:'同一個位置切換內容',h:'<p>像這份簡報的子頁。讀者的眼睛不用找。</p>'},
+ {t:'步驟，一次一題',s:'問卷、設定',h:'<p>一次給 30 題和一次給 1 題，哪個你會填完？</p>'},
+ {t:'左右翻頁',s:'像看書',h:'<p>多張卡片用左右翻，不要往下排。</p>'},
+ {t:'側邊面板',s:'細節從旁邊出來',h:'<p>點了哪一個，其他就縮小讓位，細節得到大的空間。</p>'}])}`;
+
+P['5-3']=()=>`${head(BX+'85′｜規則之三','視覺：避開一看就知道是 AI 做的樣子','顏色和字體從主題本身取。<mark>右邊的句子可以直接複製</mark>給 AI。')}
+${flowSide('vis',[
+ {t:'先說不要什麼',s:'AI 的慣用套路',cp:'不要米白或奶油色底、不要襯線字當大標、不要一排橘色卡片、不要紫色漸層、不要用 emoji 當圖示。',h:'<p>一百個人交的報告都是同一個米白底加橘色卡片，對方一眼看出來，你的用心就被打折。</p>'},
+ {t:'從主題取色取字',s:'講什麼就像什麼',cp:'配色和字體請從這份內容的主題本身取材，每個大項換一個背景場景。',h:'<p>講工廠就用工廠的顏色，講軟裝就用木頭和布的顏色。</p>'},
+ {t:'大膽一點',s:'一句話就改，不用重來',cp:'大膽一點：換一個更強的主題場景，大標加大，加一個可以動手的互動。',h:'<p>覺得太普通時說這一句。</p>'},
+ {t:'安靜一點',s:'太花的時候',cp:'安靜一點：背景改單色，動畫只留換頁。',h:'<p>覺得太吵時說這一句。</p>'}])}`;
+
+P['5-4']=()=>`${head(BX+'89′｜規則之四','要人記住，給他三樣東西','先想一下是哪三樣，<mark>再點卡片翻面</mark>。這份簡報裡各有一個例子。')}
+<div class="flips">${[['賦予意義','「這跟我有什麼關係？」','第一小時你填的是自己的空間、自己的需求卡。'],['綁定情緒','驚訝、好笑、緊張','把 PPT 和網頁並排，親手拉開那條線。'],['荒謬畫面','正常的會被忘掉','白鷺鷥走進客廳。把房子倒過來搖一搖。']].map((c,i)=>`<button class="flip"><div class="in"><div class="f"><span class="num" style="font-size:40px;color:var(--ac)">${i+1}</span><span class="bg">${c[0]}</span><span class="note" style="margin-top:auto">點一下翻面</span></div><div class="k"><b class="kai" style="font-size:22px;color:var(--ac)">${c[1]}</b><p style="margin:0">這份簡報的例子：${c[2]}</p></div></div></button>`).join('')}</div>`;
+
+P['6-1']=()=>`${head(BX+'92′｜實作','給 AI 的指令有五段','題材自選。<mark>點左邊每一段</mark>看它的位置，然後整段複製，貼給 AI。')}
+<div class="two"><div><div class="opt" id="topic" style="margin-bottom:10px"><button data-v="card">用剛才的軟裝方案卡</button><button data-v="own">用我自己的 PPT 內容</button></div><div class="glass fl" id="ppFl">${['角色：要做什麼','內容：你的題材','結構：兩條結構列','視覺：Tailwind 與配色','互動：流程與細節'].map((x,i)=>`${i?'<div class="ar">↓</div>':''}<button class="fs" data-i="${i}"><span class="num">${i+1}</span><b>${x.split('：')[0]}</b><small>${x.split('：')[1]}</small></button>`).join('')}</div></div>
+<aside class="glass side"><h3>你的指令</h3><pre class="out" id="pp"></pre><div style="margin-top:10px"><button class="nav" data-copy="pp">複製整段</button> <span class="note" id="cpMsg"></span></div></aside></div>`;
+const drawPP=sel=>{$('pp').innerHTML=promptParts().map((p,i)=>`<span class="${i==sel?'hl':''}">${esc(p[1])}</span>`).join('\n');document.querySelectorAll('#ppFl .fs').forEach((b,i)=>b.classList.toggle('on',i==sel));const tp=LS.get('topic','card');document.querySelectorAll('#topic button').forEach(b=>b.classList.toggle('on',b.dataset.v==tp))};
+
+P['6-2']=()=>`${head(BX+'102′｜實作','第一版出來了，再追加三句話','一次只說一句，看到結果再說下一句。<mark>點左邊</mark>，右邊可以直接複製。')}
+${flowSide('add',[
+ {t:'檢查少捲動',s:'每頁一個螢幕',cp:'請檢查每一頁：桌機和手機都要一個畫面放得下。放不下的拆成編號子頁，細節收進點開才出現的面板。',h:'<p>第一版最常見的問題是頁面太長。</p>'},
+ {t:'加翻卡',s:'讓人記得住',cp:'請在重點頁加三張翻卡：正面是問題，點了翻面才看到答案。',h:'<p>先想，再翻開。用上剛才的記憶三條件。</p>'},
+ {t:'大膽一點',s:'最後再推一步',cp:'大膽一點：換一個更強的主題場景，大標加大，子結構列用 Tailwind CSS 做得更明顯。',h:'<p>每一份都比上一份多一個新手法。</p>'}])}`;
+
+const CHK=['上方有兩條結構列','點了原地換頁，不往下捲','每頁一個螢幕放得下','手機打開不破版','沒有米白底、橘卡片那些套路','每頁網址能直接打開'];
+P['6-3']=()=>`${head(BX+'108′｜實作','發布前，六盞燈都要亮','用手機打開自己的網頁，<mark>一項一項打勾</mark>。沒亮的請旁邊同學幫你看。')}
+<div class="glass lamp"><div class="bulb" id="bulb"></div><div class="bar"><i id="barI"></i></div><b class="num" style="font-size:26px" id="chkN"></b></div>
+<div class="chk" id="chk">${CHK.map((x,i)=>`<button data-c="${i}"><i>✓</i>${x}</button>`).join('')}</div>`;
+const drawChk=()=>{const c=LS.get('chk',[]);let n=0;document.querySelectorAll('#chk button').forEach((b,i)=>{b.classList.toggle('on',!!c[i]);if(c[i])n++});$('barI').style.width=n/6*100+'%';$('chkN').textContent=n+' / 6';$('bulb').classList.toggle('ok',n==6)};
+
+P['6-4']=()=>`${head(BX+'112′｜實作','把它變成一個網址','四個動作。<mark>點每一步</mark>看要注意什麼。')}
+${flowSide('pub',[
+ {t:'手機再看一次',s:'對方多半用手機開',h:'<p>字會不會太小？結構列按得到嗎？</p>'},
+ {t:'按發布',s:'在 AI 工具裡取得連結',h:'<p>講師會用課堂使用的 AI 工具示範一次。發布後會得到一個連結。</p><p class="note">各工具按鈕位置不同，以現場示範為準。</p>'},
+ {t:'複製網址',s:'先傳給自己測試',h:'<p>用另一支手機或無痕視窗打開，確認別人也看得到。</p>'},
+ {t:'貼到課堂群組',s:'互相點開看',h:'<p>每人貼一個網址。看別人的時候只問：三秒內知道這份在講什麼嗎？</p>'}])}`;
+
+P['6-5']=()=>`${head('兩條主軸・116′','今天學了兩樣東西，各記住一句','先想一下你記得什麼，<mark>再點卡片翻面</mark>。')}
+<div class="flips">${[['軟裝','房子倒過來，掉下來的是軟裝','色彩 60–30–10、三層光、動線 90 公分、三條風格路。先換那 10％。'],['AI 取代 PPT','你負責說，AI 負責寫','兩條結構列、原地換頁、一頁一個螢幕、每頁有網址。'],['下一份','大膽一點','每做一份就多一個新手法，規則會一條一條長出來。']].map((c,i)=>`<button class="flip"><div class="in"><div class="f"><span class="num" style="font-size:40px;color:var(--ac)">${i+1}</span><span class="bg">${c[0]}</span><span class="note" style="margin-top:auto">點一下翻面</span></div><div class="k"><b class="kai" style="font-size:22px;color:var(--ac)">${c[1]}</b><p style="margin:0">${c[2]}</p></div></div></button>`).join('')}</div>`;
+
+P['6-6']=()=>`${head('兩條主軸・118′','下課之後','<mark>點每一步</mark>看接下來做什麼。')}
+${flowSide('next',[
+ {t:'今晚',s:'各做一件小事',h:'<p><b>軟裝：</b>換掉家裡那 10％，一個抱枕或一盞燈。</p><p><b>AI：</b>把今天的網址傳給一個人，問他三秒內看懂了沒。</p>'},
+ {t:'這一週',s:'把一份真的 PPT 改成網頁',h:'<p>挑手上最常用的一份，照今天的五段指令再跑一次。</p>'},
+ {t:'進階班',s:'兩條主軸各往下走',h:'<p><b>軟裝：</b>空間理解、家具配置、報價選品。</p><p><b>AI：</b>網頁存資料、發布到自己的網站、自動化經營。</p><p class="note">進階班時數與日期待公布。</p>'},
+ {t:'有問題',s:'到 LINE 問',h:'<p>課後問題請到課程 LINE 官方帳號提問。</p><p class="note">LINE 帳號建立後，這裡放加入方式。</p>'}])}`;
+
+/* ---- 路由 ---- */
+const ORDER=[];G.forEach((g,i)=>g.subs.forEach((s,j)=>ORDER.push(`${i+1}-${j+1}`)));
+let cur='',curG=0;
+const route=$('route');
+route.innerHTML=`<div id="tape"></div>`+G.map((g,i)=>`<button class="st ax${g.ax}" data-g="${i+1}"><span class="dot num">${i+1}</span><span class="nm">${g.n}</span><span class="rm num">${g.t[0]}′–${g.t[1]}′</span></button>`).join('');
+const placeTape=()=>{if(!curG)return;const r=route.getBoundingClientRect(),d=route.querySelectorAll('.dot')[curG-1].getBoundingClientRect(),pad=parseFloat(getComputedStyle(route).paddingLeft);$('tape').style.width=Math.max(0,d.left-r.left-pad-8)+'px'};
+
+/* 計時 */
+let left=600,run=null;const tm=$('tm');
+const tShow=()=>{tm.textContent=(run?'暫停 ':'計時 ')+Math.floor(left/60)+':'+String(left%60).padStart(2,'0');tm.classList.toggle('on',!!run)};
+const tReset=()=>{clearInterval(run);run=null;const g=G[curG-1];left=(g.t[1]-g.t[0])*60;tShow()};
+tm.onclick=()=>{if(run){clearInterval(run);run=null}else run=setInterval(()=>{left=Math.max(0,left-1);if(!left){clearInterval(run);run=null}tShow()},1000);tShow()};
+$('tnBtn').onclick=()=>{const on=document.body.classList.toggle('tn');$('tnBtn').classList.toggle('on',on);LS.set('tn',on)};
+if(LS.get('tn',false)){document.body.classList.add('tn');$('tnBtn').classList.add('on')}
+
+const setFl=(key,i)=>{const x=FL[key][i];document.querySelectorAll('.fl .fs').forEach((b,j)=>b.classList.toggle('on',j==i));$('flSide').innerHTML=`<div class="eb">${i+1}・${x.t}</div>${x.h}${x.cp?`<pre class="out" id="flCp">${esc(x.cp)}</pre><div style="margin-top:10px"><button class="nav" data-copy="flCp">複製這句</button> <span class="note" id="cpMsg"></span></div>`:''}`};
+const drawPal=(i,both)=>{const p=PALS[i];$('room').innerHTML=roomSvg(p);if(both)$('slide').innerHTML=slideSvg(p);$('ratio').innerHTML=ratioHtml(p);document.querySelectorAll('#pal button').forEach((b,j)=>b.classList.toggle('on',j==i))};
+
+const palPage=(both,extra,init)=>{const show=i=>{drawPal(i,both);extra&&extra(i)};show(init||0);$('pal').onclick=e=>{const b=e.target.closest('[data-pl]');if(b)show(+b.dataset.pl)}};
+const after=c=>{
+ const fl=document.querySelector('[data-fl]');if(fl){setFl(fl.dataset.fl,0);fl.onclick=e=>{const b=e.target.closest('.fs');if(b)setFl(fl.dataset.fl,+b.dataset.i)}}
+ if(c=='1-1'){drawE(null);const r=$('eRoom'),pick=e=>{const g=e.target.closest('[data-e]');if(g)drawE(+g.dataset.e)};r.addEventListener('click',pick);r.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();pick(e)}})}
+ if(c=='1-2'){$('flipBtn').onclick=()=>{const on=$('flipRoom').classList.toggle('fl2');$('flipBtn').textContent=on?'放回去':'把房子倒過來';$('flipTxt').innerHTML=on?'<div class="row"><span>留下來</span><span><b>硬裝</b>：牆、地板、窗、天花板。要動工、要師傅。</span></div><div class="row"><span class="tagA">掉下來</span><span><b>軟裝</b>：家具、燈具、布品、掛畫、植栽、擺件。搬得走、換得掉。</span></div>':'<p class="note">猜猜看：沙發？窗戶？掛畫？地板？</p>'}}
+ if(c=='1-3'){const set=i=>{document.querySelectorAll('.col').forEach((b,j)=>b.classList.toggle('on',j==i));$('stepSide').innerHTML=stepSide(i)};set(0);document.querySelector('.flow').onclick=e=>{const b=e.target.closest('[data-step]');if(b)set(+b.dataset.step)}}
+ if(c=='2-1')palPage(false);
+ if(c=='2-2'){drawLight();$('lights').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;const l=LS.get('lt',[0,0,0]);l[b.dataset.l]=l[b.dataset.l]?0:1;LS.set('lt',l);drawLight()}}
+ if(c=='2-4')palPage(false,i=>$('matBox').innerHTML=matHtml(i));
+ if(c=='3-1'){const n=need();$('fWho').value=n.who;$('fPain').value=n.pain;drawNeed();const f=$('needForm');
+  f.addEventListener('click',e=>{const b=e.target.closest('.opt button');if(!b)return;const n=need();n[b.parentNode.dataset.k]=b.dataset.v;LS.set('need',n);drawNeed()});
+  f.addEventListener('input',e=>{if(e.target.tagName!='INPUT')return;const n=need();n[e.target.dataset.k]=e.target.value;LS.set('need',n);drawNeed()})}
+ if(c=='3-2')palPage(false,i=>{LS.set('sty',i);$('card').textContent=cardTxt(i)},LS.get('sty',0));
+ if(c=='4-1'){const el=$('cmp');el.querySelector('input').addEventListener('input',e=>el.style.setProperty('--x',e.target.value+'%'))}
+ if(c=='4-3'){drawTw();$('twOpt').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=LS.get('tw',[]);t[b.dataset.t]=!t[b.dataset.t];LS.set('tw',t);drawTw()}}
+ if(c=='6-1'){let sel=0;drawPP(0);$('ppFl').onclick=e=>{const b=e.target.closest('.fs');if(b)drawPP(sel=+b.dataset.i)};$('topic').onclick=e=>{const b=e.target.closest('[data-v]');if(b){LS.set('topic',b.dataset.v);drawPP(sel=1)}}}
+ if(c=='6-3'){drawChk();$('chk').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const a=LS.get('chk',[]);a[b.dataset.c]=!a[b.dataset.c];LS.set('chk',a);drawChk()}}
+ const fp=document.querySelector('.flips');if(fp)fp.onclick=e=>{const b=e.target.closest('.flip');if(b)b.classList.toggle('on')};
+};
+
+const render=()=>{const [g,s]=cur.split('-').map(Number);
+ if(g!=curG){curG=g;document.body.dataset.g=g;tReset()}
+ route.querySelectorAll('.st').forEach((b,i)=>{b.classList.toggle('on',i==g-1);b.classList.toggle('done',i<g-1)});
+ const ax=G[g-1].ax,sb=$('subs'),ss=G[g-1].subs;sb.style.setProperty('--axc',ax=='A'?'#e8936a':'#86b6ff');
+ sb.className='flex items-stretch gap-2 overflow-x-auto px-[max(3vw,14px)] py-3 border-0 border-t-2 border-solid border-[var(--axc)] bg-[color-mix(in_srgb,var(--axc)_16%,transparent)]';
+ sb.innerHTML=`<div class="shrink-0 flex flex-col justify-center rounded-xl px-3 bg-[var(--axc)] text-[#141d16] font-black text-sm leading-tight"><span>${ax=='A'?'軟裝主軸':'AI 取代 PPT'}</span><span class="num text-base">${G[g-1].n}　${s} / ${ss.length}</span></div>`+ss.map((x,j)=>{const on=j==s-1,dn=j<s-1;return `<span class="shrink-0 self-center text-[var(--axc)] text-2xl font-black">›</span><button data-p="${g}-${j+1}" ${on?'aria-current="page"':''} class="shrink-0 flex items-center gap-2 rounded-2xl px-4 py-1 min-h-[50px] border-2 border-solid transition-all duration-300 ${on?'bg-[var(--axc)] text-[#141d16] border-[var(--axc)] shadow-[0_0_24px_var(--axc)] scale-105 -translate-y-0.5':dn?'bg-white/10 text-white border-[var(--axc)] hover:bg-white/20':'bg-white/5 text-white/80 border-white/25 hover:border-white hover:-translate-y-0.5'}"><span class="num text-4xl leading-none">${j+1}</span><span class="text-[15px] font-bold whitespace-nowrap">${x}${dn?' ✓':''}</span></button>`}).join('');
+ const cu=sb.querySelector('[aria-current]');if(cu&&sb.scrollWidth>sb.clientWidth)sb.scrollLeft=cu.offsetLeft-sb.clientWidth/2+cu.offsetWidth/2;
+ const k=ORDER.indexOf(cur),pv=ORDER[k-1],nx=ORDER[k+1];
+ $('stage').innerHTML=`<section class="pg">${P[cur]()}<div class="foot"><button class="nav" ${pv?`data-p="${pv}"`:'disabled'}>← 上一頁</button><button class="nav" ${nx?`data-p="${nx}"`:'disabled'}>下一頁 →</button></div></section>`;
+ $('tnote').textContent='講師備註｜'+NOTES[cur];placeTape();after(cur)};
+const go=id=>{if(!P[id])id='1-1';if(id==cur)return;cur=id;if(location.hash!=='#p'+id)history.replaceState(null,'','#p'+id);render();scrollTo(0,0)};
+document.addEventListener('click',e=>{const p=e.target.closest('[data-p]');if(p&&!p.disabled)return go(p.dataset.p);const st=e.target.closest('.st');if(st)return go(st.dataset.g+'-1');
+ const cp=e.target.closest('[data-copy]');if(cp){const m=$('cpMsg');navigator.clipboard.writeText($(cp.dataset.copy).textContent).then(()=>m.textContent='已複製',()=>m.textContent='無法複製，請手動選取')}});
+document.addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;const k=ORDER.indexOf(cur);if(e.key=='ArrowRight'&&ORDER[k+1])go(ORDER[k+1]);if(e.key=='ArrowLeft'&&ORDER[k-1])go(ORDER[k-1])});
+addEventListener('hashchange',()=>go(location.hash.replace('#p','')));
+const ro=new ResizeObserver(placeTape);ro.observe(route);
+go(location.hash.replace('#p','')||'1-1');
+
+const cv=$('fx'),cx=cv.getContext('2d');let W,H;const dots=Array.from({length:40},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.4,v:Math.random()*.15+.05}));
+const fit=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};fit();addEventListener('resize',fit);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const tick=()=>{cx.clearRect(0,0,W,H);cx.fillStyle='#f2d14b';cx.globalAlpha=.28;dots.forEach(d=>{d.y-=d.v/H*4;if(d.y<0)d.y=1;cx.beginPath();cx.arc(d.x*W,d.y*H,d.r,0,7);cx.fill()});if(!calm)requestAnimationFrame(tick)};tick();
+}
+</script>
+</body>
+</html>
