@@ -238,6 +238,93 @@ nav a:hover:not(.on){background:rgba(255,255,255,.12)}
  .logo b{font-size:18px}
 }
 </style>
+
+<style>
+/* 手機版：同一網址自動切換，下方分頁列一次看一塊，不用長捲動 */
+#mode{position:fixed;left:12px;bottom:12px;z-index:30;border:1px solid #b9ad94;background:var(--cream);color:var(--ink);border-radius:20px;padding:6px 14px;font-size:13px;min-height:36px;box-shadow:0 2px 8px rgba(40,40,30,.2)}
+#mtab,#msub{display:none}
+html.m #mode{left:auto;right:10px;top:10px;bottom:auto;padding:4px 12px;min-height:32px;background:rgba(245,238,223,.92)}
+html.m body{max-width:480px;margin:0 auto;padding-bottom:70px;min-height:100vh}
+.m .wrap{max-width:none}
+.m .top,.m #logic,.m .mid,.m #signup{display:none}
+.m header{position:relative;inset:auto;padding:10px 14px 4px;flex-wrap:nowrap}
+.m nav,.m .cta-top{display:none}
+.m .logo b{font-size:18px}.m .logo svg{width:44px;height:30px}
+/* 分頁列 */
+.m #mtab{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;z-index:25;background:rgba(70,74,56,.96);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(40,40,30,.25)}
+#mtab button{border:0;background:none;color:var(--cream);border-radius:14px;min-height:48px;font-size:14px;line-height:1.2;padding:2px 0}
+#mtab button b{display:block;font-size:11px;font-weight:400;opacity:.75}
+#mtab button.on{background:#efdcb3;color:var(--ink);font-weight:700}
+#mtab button[data-t=signup]{background:var(--rust);color:#fbf1e2}
+#mtab button[data-t=signup].on{outline:2px solid #efdcb3}
+/* 介紹 */
+.m[data-t=intro] .top{display:block;min-height:calc(100vh - 70px);background:linear-gradient(180deg,#5c624d 0%,#666953 50%,#757459 100%)}
+.m .hero{height:auto;padding-bottom:16px}
+.m .house{position:relative;left:auto;top:auto;width:100%;height:auto;aspect-ratio:595/440;margin:-4px auto 0;background-position:center 35%}
+.m .htxt{position:relative;left:0;top:0;padding:0 18px;margin-top:-30px}
+.m .htxt h1{font-size:29px;line-height:1.25}
+.m .htxt p{font-size:15px;margin:8px 0 6px;line-height:1.5;letter-spacing:.06em}.m .htxt p br{display:none}
+.m .htxt ul{font-size:14px;display:flex;flex-wrap:wrap;gap:0 14px;letter-spacing:.04em}
+.m .htxt li{margin:3px 0;gap:6px}.m .htxt li svg{width:16px;height:16px}
+.m .btns{margin-top:10px;gap:10px}.m .btns .cta{font-size:16px;padding:7px 18px}
+.m .side{position:relative;right:auto;top:auto;width:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 18px 0}
+.m .side .lbl{grid-column:1/-1;margin:0;font-size:15px;padding:3px 0}
+.m .xp{height:50px;font-size:13px;gap:6px;padding:0 8px}.m .xp svg{width:24px;height:24px}.m .xp br{display:none}
+/* 亮點 */
+.m[data-t=logic] #msub{display:flex;gap:8px;padding:14px 14px 0}
+#msub button{flex:1;border:1px solid var(--line);background:#f3ead9;color:var(--ink);border-radius:22px;min-height:44px;font-size:16px}
+#msub button.on{background:var(--moss);color:var(--cream);font-weight:700;border-color:var(--moss)}
+.m[data-t=logic][data-s=a] #logic{display:block}
+.m[data-t=logic][data-s=b] .mid{display:grid}
+.m[data-t=logic] .mid>.right{display:none}
+.m .logic{padding:16px 14px 10px}
+.m .lhead{flex-direction:column;align-items:flex-start;gap:8px;margin-left:2px}
+.m .lhead span{font-size:14px;letter-spacing:.06em;padding:0 0 0 4px}
+.m .brush{font-size:21px;padding:5px 22px 7px}
+.m .panel{margin-top:10px;padding:16px 8px 12px}
+.m .steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}
+.m .step b{font-size:15px;gap:4px}.m .step small{font-size:11.5px;letter-spacing:0}
+.m .step:not(:last-child)::after{right:-8px;top:18px;font-size:22px}
+.m .step:nth-child(3)::after{display:none}
+.m .leaf{display:none}
+.m .mid{grid-template-columns:minmax(0,1fr);padding:16px 14px 0;gap:14px}
+.m .tag{font-size:19px;padding:4px 18px 6px}
+.m .norms{grid-template-columns:repeat(2,minmax(0,1fr))}
+.m .norm{border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:8px;padding-bottom:8px}
+.m .norm:nth-child(2n){border-right:0}
+.m .norm:nth-last-child(-n+2){border-bottom:0;margin-bottom:0}
+.m .norm img{height:46px}.m .norm b{font-size:16px}
+/* 內容 */
+.m[data-t=content] .mid{display:grid}
+.m[data-t=content] .mid>div:first-child,.m[data-t=content] .two{display:none}
+.m .track{overflow:hidden}
+.m .slide{grid-template-columns:minmax(0,1fr);padding:0 14px;gap:12px}
+.m .ccard{display:grid;grid-template-columns:42% minmax(0,1fr);gap:2px 12px;align-items:center;text-align:left}
+.m .ccard .ph{grid-row:span 2}
+.m .ccard b{justify-content:flex-start;margin:0;font-size:16px;align-self:end}
+.m .ccard small{align-self:start;font-size:13px}
+.m .arr,.m .dots{display:none}
+/* 成果 */
+.m[data-t=gain] .mid{display:grid}
+.m[data-t=gain] .mid>div:first-child,.m[data-t=gain] #content{display:none}
+.m .two{grid-template-columns:minmax(0,1fr);gap:20px}
+.m .fit li{font-size:15px;margin:9px 0}
+.m .gain .g div{font-size:13px}
+/* 報名 */
+.m[data-t=signup] #signup{display:block}
+.m .bottom{padding:8px 14px 20px;min-height:0}
+.m .price{height:214px;width:330px;max-width:100%;margin:0 auto}
+.m .price .disc{left:-8px;top:-8px}
+.m .bar{margin:8px 0 0;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 8px;padding:18px 12px}
+.m .bar .it{border:0;font-size:15px}
+.m .bar>div:last-child{grid-column:1/-1;text-align:center}
+.m .bar .cta{font-size:22px;padding:10px 32px;margin:0}
+.m .spark{right:14%;top:-26px}
+.m .bar>div:last-child{margin-top:16px}
+html.m:not([data-t=intro]) #mode{display:none}
+</style>
+<button id="mode" type="button">手機版</button>
+<nav id="mtab" aria-label="手機分頁"><button data-t="intro">介紹</button><button data-t="logic">亮點</button><button data-t="content">內容</button><button data-t="gain">成果</button><button data-t="signup">報名</button></nav>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="in"><h4 id="dt"></h4><p id="dp"></p><button class="x" id="dx">關閉</button></div></div>
 
 <script>
@@ -264,6 +351,25 @@ const dlg=document.getElementById('dlg');
 document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const v=info[b.dataset.x];document.getElementById('dt').textContent=v[0];document.getElementById('dp').textContent=v[1];dlg.classList.add('on')});
 document.getElementById('dx').onclick=()=>dlg.classList.remove('on');dlg.onclick=e=>{if(e.target===dlg)dlg.classList.remove('on')};
 const links=[...document.querySelectorAll('nav a')];links.forEach(a=>a.addEventListener('click',()=>{links.forEach(x=>x.classList.remove('on'));a.classList.add('on')}));
+}
+</script>
+
+<script>
+{
+const R=document.documentElement,mode=document.getElementById('mode'),mtab=document.getElementById('mtab');
+const MAP={intro:'intro',logic:'logic',content:'content',gain:'gain',faq:'signup',signup:'signup'};
+const paper=document.querySelector('.paper');const msub=document.createElement('div');msub.id='msub';
+msub.innerHTML='<button data-s="a">六步設計邏輯</button><button data-s="b">八大設計規範</button>';paper.insertBefore(msub,paper.firstChild);
+let pref=null;try{pref=localStorage.getItem('sh_mode')}catch(e){}
+const isM=()=>pref?pref==='m':innerWidth<=700;
+const setS=s=>{R.dataset.s=s;[...msub.children].forEach(b=>b.classList.toggle('on',b.dataset.s===s))};
+const setT=t=>{R.dataset.t=t;[...mtab.children].forEach(b=>b.classList.toggle('on',b.dataset.t===t));scrollTo(0,0)};
+const apply=()=>{const m=isM();R.classList.toggle('m',m);mode.textContent=m?'電腦版':'手機版';if(m&&!R.dataset.t){setT('intro');setS('a')}};
+mode.onclick=()=>{pref=isM()?'d':'m';try{localStorage.setItem('sh_mode',pref)}catch(e){}apply();scrollTo(0,0)};
+mtab.onclick=e=>{const b=e.target.closest('button');if(b)setT(b.dataset.t)};
+msub.onclick=e=>{const b=e.target.closest('button');if(b)setS(b.dataset.s)};
+document.addEventListener('click',e=>{if(!R.classList.contains('m'))return;const a=e.target.closest('a[href^="#"]');if(!a)return;const t=MAP[a.getAttribute('href').slice(1)];if(t){e.preventDefault();setT(t)}},true);
+addEventListener('resize',apply);apply();
 }
 </script>
 </body>
