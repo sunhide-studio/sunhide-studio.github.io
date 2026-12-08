@@ -1,92 +1,29 @@
-# 一堂課學兩樣：軟裝空間設計 × AI 取代 PPT
+# AI × 軟裝空間設計 商業提案實戰班（日隱陳設 SUNHIDE STUDIO）
 
-> 高雄實體小班，兩小時學兩樣：第一小時學軟裝空間設計（色彩 60-30-10、三層燈光、尺度動線、材質風格），第二小時用 AI、HTML 與 Tailwind CSS 把 PPT 換成會動的網頁簡報。6–8 人，不需要會寫程式。
+> 日隱陳設 SUNHIDE STUDIO 的 AI × 軟裝空間設計商業提案實戰班：高雄七賢空間實體小班 6–8 人，3 小時／堂。從需求洞察、空間理解、風格定位、軟裝配置、提案呈現到商業落地六步驟，搭配八大設計規範與 AI 工具，學會做出可接案的軟裝提案。
 
-## 第一小時｜軟裝空間設計
-- 硬裝與軟裝：把房子倒過來搖一搖，掉下來的都是軟裝：家具、燈具、布品、掛畫、植栽。不動牆、不動地板，也能改變空間。
-- 色彩 60–30–10：牆面六成、家具三成、點綴一成。最便宜的改造是換那一成。
-- 三層燈光：基礎光讓人看得到，重點光告訴人看哪裡，氛圍光讓人想留下來。
-- 尺度與動線：主動線留 90 公分以上，沙發到茶几 40–45 公分，掛畫中心高度約 145–150 公分。
-- 材質與風格：風格是一組材質加一組顏色。給業主三條路，不要只給一條。
-- 實作：填一張需求卡，選定風格方向，完成自己的軟裝方案卡。
+## 軟裝空間設計的底層邏輯（六步驟）
+- 需求洞察：使用者、情境、生活型態
+- 空間理解：動線、機能、尺度
+- 風格定位：概念、情緒、主題
+- 軟裝配置：家具、燈光、布置、植栽
+- 提案呈現：視覺化、故事、簡報
+- 商業落地：預算、選品、成本、合作
 
-## 第二小時｜AI 取代 PPT
-- 附件變連結：同一份內容，PPT 附件和一個網址，對方會點開哪一個？
-- HTML 是什麼：網頁有三層：HTML 骨架、CSS 外觀、JavaScript 互動。AI 負責寫，你負責說清楚要什麼。
-- Tailwind CSS：外觀用一個個單字拼出來：圓角、陰影、漸層。現場按單字，卡片馬上變。
-- 網頁簡報的規則：上方兩條結構列、點了原地換頁、每頁一個螢幕放得下、每頁有自己的網址。
-- 避開 AI 套路：不要米白底、橘色卡片、紫色漸層。學會說「大膽一點」「安靜一點」。
-- 實作：用五段指令請 AI 做出一份網頁簡報，檢查後發布成網址。
+## 八大設計規範
+色彩學、字體學、構圖學、網格系統、資訊設計、品牌識別、商業敘事、反 AI 感設計
 
-## 兩小時怎麼走
-- 0–18 分 軟裝觀念：白鷺鷥站位題、硬裝與軟裝、六個步驟
-- 18–42 分 軟裝四件事：色彩、燈光、尺度與動線、材質與風格
-- 42–58 分 軟裝實作：需求卡、軟裝方案卡
-- 62–76 分 換掉 PPT：附件變連結、HTML、Tailwind CSS
-- 76–92 分 網頁簡報規則：結構列、少捲動、視覺、記憶三條件
-- 92–120 分 AI 實作：五段指令、檢查、發布成網址
+## 課程內容（3 小時／堂）
+- 01 AI 設計工具應用：生成靈感、風格圖、素材
+- 02 軟裝設計實作：配色、材質、布置
+- 03 商業提案實戰：簡報、報價、提案演練
 
-## 常見問題
-- 需要會寫程式嗎？ 不需要。課堂上由 AI 寫 HTML 與 Tailwind CSS，你學的是怎麼把需求說清楚。
-- 需要設計背景嗎？ 不需要。軟裝那一小時從最基本的觀念開始。
-- 兩小時真的學得到兩樣東西嗎？ 兩條主軸各一小時、各有一個實作。軟裝帶走一張方案卡，AI 帶走一個網頁簡報的網址。
-- 可以線上上課嗎？ 可以。除了高雄的實體小班，也有線上遠端班，用視訊上課；價格與場次會在 LINE 公布。
-- 要帶什麼？ 筆電，和一張你想改的空間照片（家、店面、工作室都可以）。
-- 課堂用哪個 AI 工具？ 報名後會在 LINE 通知課堂統一使用的工具與事前準備。
-- 不滿意可以退費嗎？ 可以申請退費，辦法會在報名時於 LINE 說明。
-- 課後有問題怎麼辦？ 可以在課程 LINE 官方帳號提問。
+## 適合對象
+想學軟裝空間設計的初學者；室內、軟裝、品牌相關工作者；創業者、接案設計師；想用 AI 提升設計與提案效率者
 
 ## 報名
-- 實體小班 首波價 NT$999（原價 NT$1,980）
-- 實體：高雄・七賢空間，6–8 人
-- 線上遠端班：視訊上課，價格與場次待公布
-- 開課日期：待公布
+- 首波限定優惠 NT$999（原價 NT$1,980）
+- 實體小班 6–8 人，高雄七賢空間
+- LINE 官方帳號：@714uwkvc（https://line.me/R/ti/p/%40714uwkvc）
 
----
-
-# One class, two skills: soft furnishing design × replacing PowerPoint with AI
-
-> A two-hour, small-group workshop in Kaohsiung, Taiwan. Hour one: soft furnishing design (60-30-10 colour, three layers of light, scale and circulation, materials and style). Hour two: use AI, HTML and Tailwind CSS to turn slide decks into interactive web pages. 6–8 people, no coding needed.
-
-## Hour 1 | Soft furnishing design
-- Hard vs soft：Turn the house upside down and shake it. Whatever falls out is soft furnishing: furniture, lamps, textiles, art, plants. You can change a room without touching walls or floors.
-- Colour 60–30–10：Sixty percent walls, thirty percent furniture, ten percent accents. The cheapest makeover is changing the ten.
-- Three layers of light：Ambient light lets you see, accent light tells you where to look, mood light makes you want to stay.
-- Scale and circulation：Keep main walkways at 90 cm or more, sofa to coffee table 40–45 cm, artwork centred at about 145–150 cm.
-- Materials and style：A style is a set of materials plus a set of colours. Offer a client three directions, not one.
-- Practice：Fill in a client brief card, choose a direction, and finish your own furnishing plan card.
-
-## Hour 2 | Replace PowerPoint with AI
-- From attachment to link：Same content, a slide attachment or a link: which one gets opened?
-- What HTML is：A web page has three layers: HTML structure, CSS appearance, JavaScript interaction. AI writes them; you say clearly what you want.
-- Tailwind CSS：Appearance built from single words: rounded corners, shadows, gradients. Tap a word in class and the card changes.
-- Rules of a web deck：Two structure bars on top, pages switch in place, each page fits one screen, each page has its own link.
-- Avoiding the AI look：No cream backgrounds, orange cards or purple gradients. Learn to say "bolder" and "quieter".
-- Practice：Use a five-part prompt to have AI build a web deck, check it, and publish it as a link.
-
-## How the two hours run
-- 0–18 min Concepts：The egret question, hard vs soft, six steps
-- 18–42 min Four essentials：Colour, light, scale and circulation, materials and style
-- 42–58 min Furnishing practice：Brief card, furnishing plan card
-- 62–76 min Leaving PowerPoint：Attachment to link, HTML, Tailwind CSS
-- 76–92 min Web deck rules：Structure bars, less scrolling, visuals, memory
-- 92–120 min AI practice：Five-part prompt, checks, publish a link
-
-## FAQ
-- Do I need to code? No. AI writes the HTML and Tailwind CSS in class. You learn how to describe what you want.
-- Do I need a design background? No. The furnishing hour starts from the basics.
-- Can two hours really cover two skills? Each track gets one hour and one exercise. You leave with a furnishing plan card and a link to your own web deck.
-- Can I join online? Yes. Besides the in-person class in Kaohsiung there is an online class by video call. Price and dates will be announced on LINE.
-- What should I bring? A laptop and one photo of a space you want to change: a home, a shop or a studio.
-- Which AI tool is used? After you sign up, we tell you on LINE which tool the class uses and how to prepare.
-- What language is the class taught in? To be announced. Please ask on LINE.
-- Can I get a refund? Yes, you can ask for a refund. The terms are explained on LINE when you sign up.
-- What if I have questions afterwards? Ask on the workshop LINE official account.
-
-## Sign up
-- In person: launch price NT$999 (regular NT$1,980)
-- In person: Qixian space, Kaohsiung, Taiwan, 6–8 people
-- Online (remote) class: by video call; price and dates to be announced
-- Dates: to be announced
-
-Pages: https://sunhide-studio.github.io/ (中文), https://sunhide-studio.github.io/en.html (English)
+網站：https://sunhide-studio.github.io/
